@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "customManagers:dockerfileVersions"
+  ],
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Merge non-major updates on their own once the build passes",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "automerge": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "caddy-dns/dynv6 has no releases: follow the head of its main branch",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": ["ARG CADDY_DNS_DYNV6_COMMIT=(?<currentDigest>[0-9a-f]{40})\\s"],
+      "depNameTemplate": "caddy-dns/dynv6",
+      "packageNameTemplate": "https://github.com/caddy-dns/dynv6",
+      "currentValueTemplate": "main",
+      "datasourceTemplate": "git-refs"
+    }
+  ]
+}
