@@ -11,6 +11,12 @@
       "description": "Merge non-major updates on their own once the build passes",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "automerge": true
+    },
+    {
+      "description": "Workflow majors are tested by the build itself",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["major"],
+      "automerge": true
     }
   ],
   "customManagers": [
